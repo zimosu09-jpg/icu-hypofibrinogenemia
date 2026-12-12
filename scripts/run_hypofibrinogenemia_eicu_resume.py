@@ -4,10 +4,11 @@
 from __future__ import annotations
 
 import json
-import pickle
 import sys
 import time
 from pathlib import Path
+
+from model_identity import load_study_bundle
 
 import numpy as np
 import pandas as pd
@@ -50,10 +51,8 @@ def main() -> int:
     ).to_dict("records")
     thresholds = {key: float(value) for key, value in checkpoint["thresholds"].items()}
 
-    with core.LOCK["full_ensemble"].open("rb") as handle:
-        full_lock = pickle.load(handle)
-    with core.LOCK["mini_model"].open("rb") as handle:
-        mini_lock = pickle.load(handle)
+    full_lock = load_study_bundle(core.LOCK["full_ensemble"], "full")
+    mini_lock = load_study_bundle(core.LOCK["mini_model"], "compact")
     locks = {"full_ensemble": full_lock, "mini_model": mini_lock}
     if list(full_lock["features"]) != core.FULL_FEATURES:
         raise RuntimeError("Full-model feature contract changed")

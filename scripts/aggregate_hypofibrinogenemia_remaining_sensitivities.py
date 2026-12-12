@@ -8,13 +8,15 @@ import hashlib
 import json
 import math
 from pathlib import Path
+
+from model_identity import REFERENCE_SHA, STUDY
 from typing import Any
 
 import pandas as pd
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT = ROOT / "outputs" / "gate4a_remaining_20260831"
+DEFAULT = STUDY / "sensitivities"
 DATABASES = ("mimiciv", "eicu", "mimiciii")
 
 
@@ -46,6 +48,12 @@ def main() -> int:
         frames.append(pd.read_csv(metric_path))
         manifests[database] = json.loads(manifest_path.read_text(encoding="utf-8"))
         require(manifests[database]["status"] == "PASS", f"{database} manifest not PASS")
+        require(manifests[database].get("model_reference_sha256") == REFERENCE_SHA,
+                f"{database} sensitivity manifest lacks the current model specification")
+        require(manifests[database]["metrics_sha256"] == sha256(metric_path),
+                f"{database} metrics do not match their source manifest")
+        require(manifests[database]["lock_sha256"] == manifests[DATABASES[0]]["lock_sha256"],
+                "Sensitivity outputs refer to different fitted models")
 
     metrics = pd.concat(frames, ignore_index=True)
     forbidden = {

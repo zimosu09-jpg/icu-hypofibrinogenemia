@@ -6,7 +6,7 @@ The hospital analyses and calculator share one 13-predictor model. The 24-predic
 
 Run from the repository root in the study environment with Python assertions enabled. These scripts use NumPy, pandas, SciPy, scikit-learn, joblib and openpyxl. Keep the two institutional workbooks outside the repository. Never publish the local output directory.
 
-These workflows require authorized local access to the original model at `outputs/frozen/compact/locked_model.pkl`. Neither weights nor hospital records accompany the code. The loader checks SHA-256 before deserializing the same bytes and then checks feature order, components and threshold. A newly trained artifact in `outputs/gate4a_real` has a separate role. Do not substitute it or change the digest.
+These workflows require authorized local access to the original model at `outputs/frozen/compact/locked_model.pkl`. Neither weights nor hospital records accompany the code. The loader checks SHA-256 before deserializing the same bytes and then checks feature order, components and threshold. A newly trained artifact in `outputs/study_13_24/development` has a separate role. Do not substitute it or change the digest.
 
 ```text
 37cc11d6f73422853fa796b77da7318a22b4e4e77874427c661a5381bc723b73

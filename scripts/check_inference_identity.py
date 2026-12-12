@@ -2,6 +2,8 @@
 import hashlib
 import json
 import pickle
+
+from model_identity import validate_model_spec
 from compact_contract import MODEL, MODEL_SHA, ROOT, FEATURES, COMPONENTS, THRESHOLD
 
 
@@ -11,6 +13,7 @@ def main():
     if hashlib.sha256(data).hexdigest() != MODEL_SHA or identity["source_model_sha256"] != MODEL_SHA:
         raise RuntimeError("The original restricted model is required.")
     frozen = pickle.loads(data)
+    validate_model_spec("compact", frozen)
     if (frozen["features"] != list(FEATURES) or frozen["threshold"] != THRESHOLD
             or frozen["locked_components"] != COMPONENTS):
         raise RuntimeError("Unexpected model specification.")

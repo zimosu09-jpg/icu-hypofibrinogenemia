@@ -1,9 +1,9 @@
 {
   "scripts/run_hypofibrinogenemia_acidemia_template.py": {
     "source_sha256": "33e8def1a9540f52dff50e1baf0d9345dd77ee3663d21035a92434114c37a338",
-    "release_sha256": "07954989c39dae6a4ade7c12bb2caa6599b20fdf07782ae0c85e950157b19613",
+    "release_sha256": "ff1f2a3ed85e40fa14c0e1e082aecfe962733c3e02af1c52bc624e5df4e940cc",
     "matched_to_run_manifest": true,
-    "notes": "Portable input paths, libpq settings, corrected comments and descriptive comparator metadata. Selection, fitting, calibration, thresholds and scoring unchanged."
+    "notes": "Portable input paths, libpq settings, corrected comments and descriptive comparator metadata. Selection, fitting, calibration, thresholds and scoring unchanged. Dedicated replication paths and/or identity checks. Estimation methods unchanged."
   },
   "scripts/transport_extension.py": {
     "source_sha256": "b1601178cb6f86370b76b345478b172119634f0b1e49832ef13357b59cc1306f",
@@ -103,56 +103,56 @@
   },
   "scripts/evaluate_locked_models_mimiciii.py": {
     "source_sha256": "3ff655bcc3bab2bf3cfe4399b6a0c298b0ff2a1b3a5915debcaecca638a78fd4",
-    "release_sha256": "6d259b245ebada6d7fc3240f1552aa10bcb99dd49ec3d750d4452c58846da758",
+    "release_sha256": "c26c58f5763c706791d5c9f995e4316fa6b62ed50ccdd591fd5e2f1ce03d2f9b",
     "matched_to_run_manifest": false,
-    "notes": "Portable paths, database settings, query routing or labels. No changes to estimators or calculations."
+    "notes": "Portable paths, database settings, query routing or labels. No changes to estimators or calculations. Dedicated replication paths and/or identity checks. Estimation methods unchanged."
   },
   "scripts/refresh_locked_subgroup_aggregates.py": {
     "source_sha256": "3925d839bc487d9b62b7e0593f2734d8b1749ce6d3e184c37116827d546afa4c",
-    "release_sha256": "d6e225a57b3c6547b3a484748c690c13f1316d71260c12855c240b65d27a1d89",
+    "release_sha256": "aba308588e0e2673a9ed1b483a6432672a2d14a6a5bac84ccaf7dff665697e48",
     "matched_to_run_manifest": false,
-    "notes": "Portable paths, database settings, query routing or labels. No changes to estimators or calculations."
+    "notes": "Portable paths, database settings, query routing or labels. No changes to estimators or calculations. Dedicated replication paths and/or identity checks. Estimation methods unchanged."
   },
   "scripts/export_hypofibrinogenemia_baseline_aggregates.py": {
     "source_sha256": "e9cfe0122488bcf57033518d439e9531df3bdba6b29820e047992e21d57dd8e7",
-    "release_sha256": "9e0277147c66977b5ec36cef33178c50288399d4b5815038d773ffc49aa2d2f7",
+    "release_sha256": "d018d16348ccacba9157c5155f0bd0d6667aefd98051d772897befad5fa57e38",
     "matched_to_run_manifest": false,
-    "notes": "Portable paths, database settings, query routing or labels. No changes to estimators or calculations."
+    "notes": "Portable paths, database settings, query routing or labels. No changes to estimators or calculations. Dedicated replication paths and/or identity checks. Estimation methods unchanged."
   },
   "scripts/prepare_hypofibrinogenemia_figure_aggregates.py": {
     "source_sha256": "b18c61cf89dd7a49069a3b437114c5e0439a019e4daee37ef4b0b28bd4b89c7f",
-    "release_sha256": "760fedae04e026a51fdee6e93770d55f6afba017dfb36d20bb9b28605a94f4aa",
+    "release_sha256": "138c6e22187238ea4cb79b2e2b7119439bd443ebed2f01246758416bc9024a5e",
     "matched_to_run_manifest": false,
-    "notes": "Portable paths, database settings, query routing or labels. No changes to estimators or calculations."
+    "notes": "Portable paths, database settings, query routing or labels. No changes to estimators or calculations. Dedicated replication paths and/or identity checks. Estimation methods unchanged."
   },
   "scripts/run_hypofibrinogenemia_additional_analyses.py": {
     "source_sha256": "f506a76411724e2ebca0e26943866e3f28c2a7bfba237ba5ed3bd6c073a1aa80",
-    "release_sha256": "125e96dfa951fa05153374169a16f430494b8e1b20feb8983f06f3e3665cc4b4",
+    "release_sha256": "26dec24ec3d3078ab4e59ccbda80197e34c6be903f39d404f16200b2e9478539",
     "matched_to_run_manifest": true,
-    "notes": "Portable paths, database settings, query routing or labels. No changes to estimators or calculations."
+    "notes": "Portable paths, database settings, query routing or labels. No changes to estimators or calculations. Dedicated replication paths and/or identity checks. Estimation methods unchanged."
   },
   "scripts/run_hypofibrinogenemia_eicu_resume.py": {
     "source_sha256": "cd7085a6aeb5efe45c93dd3d27b144d395b56fa82927c5f5702caa1c63c02a72",
-    "release_sha256": "afe49b3e6394d490aef25a972791e4164ae5eec705fd9c30303529c91a71a5c0",
+    "release_sha256": "b500f88da14a8fd7949fd79e4afb200ebf45a87b58a53a948bd2aae9db18c37a",
     "matched_to_run_manifest": true,
-    "notes": "Portable paths, database settings, query routing or labels. No changes to estimators or calculations."
+    "notes": "Portable paths, database settings, query routing or labels. No changes to estimators or calculations. Dedicated replication paths and/or identity checks. Estimation methods unchanged."
   },
   "scripts/run_hypofibrinogenemia_remaining_sensitivities.py": {
     "source_sha256": "4208614165fa3525790ac4cad0b3de713d5ea62d856cf52936c08cb18783e55f",
-    "release_sha256": "1adc378b42a848c248dbc15aea9ce1504025136e5d04636109e27b9cc659870e",
+    "release_sha256": "09861d42e96ef87714e535eb660cc0044aad87e41800733e330bc7e176451b3c",
     "matched_to_run_manifest": false,
-    "notes": "Portable paths, database settings, query routing or labels. No changes to estimators or calculations."
+    "notes": "Portable paths, database settings, query routing or labels. No changes to estimators or calculations. Dedicated replication paths and/or identity checks. Estimation methods unchanged."
   },
   "scripts/aggregate_hypofibrinogenemia_remaining_sensitivities.py": {
     "source_sha256": "833512827e028d824029761daeded886b606fe2003d5104f4c86351c4acd2e64",
-    "release_sha256": "833512827e028d824029761daeded886b606fe2003d5104f4c86351c4acd2e64",
+    "release_sha256": "7782652b578606f67c027a0e248d9badd8bcc9f62b03431d532d0219d4a559aa",
     "matched_to_run_manifest": false,
-    "notes": "exact source"
+    "notes": "exact source Dedicated replication paths and/or identity checks. Estimation methods unchanged."
   },
   "scripts/run_f2_acidemia_exact_analysis.py": {
     "source_sha256": "31637b61a9a2eb10c4b0eab4cea5907140478e0ed4a6ac6c5f3fe1f48f12c904",
-    "release_sha256": "388b2ba023c4aa24ef1aed263c068c778496bc5df280e63a685a867ec2b1113a",
+    "release_sha256": "722e0c29635db8d5cf30ea1095324d942f0f6a4c72400228230d07ca1a08c840",
     "matched_to_run_manifest": false,
-    "notes": "Portable paths, database settings, query routing or labels. No changes to estimators or calculations."
+    "notes": "Portable paths, database settings, query routing or labels. No changes to estimators or calculations. Dedicated replication paths and/or identity checks. Estimation methods unchanged."
   }
 }

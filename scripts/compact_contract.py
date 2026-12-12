@@ -4,6 +4,8 @@ import io
 import json
 from pathlib import Path
 
+from model_identity import validate_model_spec
+
 ROOT = Path(__file__).resolve().parents[1]
 MODEL = ROOT / "outputs/frozen/compact/locked_model.pkl"
 MODEL_SHA = "37cc11d6f73422853fa796b77da7318a22b4e4e77874427c661a5381bc723b73"
@@ -78,6 +80,7 @@ def load_frozen():
     if hashlib.sha256(data).hexdigest() != MODEL_SHA:
         raise RuntimeError("Model SHA-256 mismatch. No model was loaded.")
     lock = joblib.load(io.BytesIO(data))
+    validate_model_spec("compact", lock)
     if (tuple(lock["features"]) != FEATURES or lock["threshold"] != THRESHOLD
             or list(lock["locked_components"]) != COMPONENTS
             or not all(k in lock["winner_models"] for k in COMPONENTS)):

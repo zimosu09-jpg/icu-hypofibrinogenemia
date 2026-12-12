@@ -33,6 +33,8 @@ import sys
 import time
 from itertools import combinations
 from pathlib import Path
+
+from model_identity import DEVELOPMENT, record_local_digest, validate_features, validate_model_spec
 from typing import Any
 
 import numpy as np
@@ -1169,7 +1171,7 @@ def model_metadata(
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--output-dir", type=Path, default=DEVELOPMENT)
     parser.add_argument("--feature-selection-only", action="store_true")
     parser.add_argument(
         "--resume-development",
@@ -1177,6 +1179,13 @@ def main() -> int:
         help="Reuse completed 211-candidate/469-ensemble aggregate rankings",
     )
     args = parser.parse_args()
+    for size in ("compact", "full"):
+        folder = args.output_dir / size
+        if (folder / "locked_model.pkl").exists():
+            raise FileExistsError("Use a fresh development directory to preserve previous fitted models.")
+        prior = folder / "development_lock_metadata.json"
+        if prior.exists():
+            validate_model_spec(size, json.loads(prior.read_text(encoding="utf-8")))
     args.output_dir.mkdir(parents=True, exist_ok=True)
     start = time.time()
 
@@ -1223,6 +1232,8 @@ def main() -> int:
         ),
         flush=True,
     )
+    validate_features("full", full_features)
+    validate_features("compact", compact_features)
     if args.feature_selection_only:
         return 0
 
@@ -1245,6 +1256,10 @@ def main() -> int:
         calibration_positions,
         args.output_dir,
     )
+
+    # Verify both selected specifications before writing either lock or querying eICU.
+    validate_model_spec("compact", compact_lock)
+    validate_model_spec("full", full_lock)
 
     # Persist the development-only model lock before any external cohort is read.
     for lock in (full_lock, compact_lock):
@@ -1362,6 +1377,7 @@ def main() -> int:
                 handle,
                 protocol=pickle.HIGHEST_PROTOCOL,
             )
+        record_local_digest(lock["output"] / "locked_model.pkl")
 
     print(
         json.dumps(

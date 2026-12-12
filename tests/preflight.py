@@ -13,6 +13,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 import compact_contract as web
+from model_identity import validate_model_spec
 
 
 def read(path):
@@ -114,6 +115,7 @@ def check_rankings(root, spec, names):
         folder = root / size
         for file in ('development_lock_metadata.json', 'locked_model_metadata.json'):
             current = parse(folder / file)
+            validate_model_spec(size, current)
             for k, value in ref.items():
                 if k == 'reference_sha256':
                     continue

@@ -12,8 +12,9 @@ from __future__ import annotations
 import argparse
 import importlib.util
 import json
-import pickle
 from pathlib import Path
+
+from model_identity import DEVELOPMENT, STUDY, load_study_bundle
 from typing import Any
 
 import pandas as pd
@@ -100,8 +101,7 @@ def restore_locked_bundle(model_size: str, locked_root: Path, output: Path) -> d
         raise FileNotFoundError(
             f"Locked {model_size} model or development ranking is missing under {source}"
         )
-    with model_path.open("rb") as handle:
-        bundle = pickle.load(handle)
+    bundle = load_study_bundle(model_path, model_size)
     required = {
         "winner_models",
         "locked_model",
@@ -112,6 +112,9 @@ def restore_locked_bundle(model_size: str, locked_root: Path, output: Path) -> d
     missing = required.difference(bundle)
     if missing:
         raise RuntimeError(f"Locked {model_size} bundle lacks keys: {sorted(missing)}")
+    ranking = pd.read_csv(ranking_path)
+    if ranking.empty or ranking.iloc[0]["name"] != bundle["locked_model"]:
+        raise RuntimeError("The ranking and fitted model do not describe the same ensemble.")
     model_output = output / model_size
     model_output.mkdir(parents=True, exist_ok=True)
     return {
@@ -121,7 +124,7 @@ def restore_locked_bundle(model_size: str, locked_root: Path, output: Path) -> d
         "locked_components": bundle["locked_components"],
         "threshold": float(bundle["threshold"]),
         "features": list(bundle["features"]),
-        "ensemble_ranking": pd.read_csv(ranking_path),
+        "ensemble_ranking": ranking,
         "output": model_output,
     }
 
@@ -131,12 +134,18 @@ def main() -> int:
     parser.add_argument(
         "--locked-root",
         type=Path,
-        default=ROOT / "outputs" / "gate4a_real",
+        default=DEVELOPMENT,
     )
-    parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--output-dir", type=Path, default=STUDY / "mimiciii")
     args = parser.parse_args()
     args.output_dir.mkdir(parents=True, exist_ok=True)
 
+    if args.output_dir.resolve() == args.locked_root.resolve():
+        raise ValueError("Use separate development and transport output directories.")
+    locks = {
+        size: restore_locked_bundle(size, args.locked_root, args.output_dir)
+        for size in ("full", "compact")
+    }
     # MIMIC-IV is reopened only to reconstruct the frozen fibrinogen-only
     # comparator on the original fitting/calibration partitions.
     mimiciv = MODEL.run_psql("mimiciv")
@@ -146,11 +155,6 @@ def main() -> int:
     mimiciv_fit = mimiciv.iloc[fit_positions].reset_index(drop=True)
     mimiciv_calibration = mimiciv.iloc[calibration_positions].reset_index(drop=True)
 
-    # MIMIC-III is read only after both locked bundles have been restored.
-    locks = {
-        size: restore_locked_bundle(size, args.locked_root, args.output_dir)
-        for size in ("full", "compact")
-    }
     mimiciii = MODEL.run_psql("mimiciii")
     descriptive_hashes = write_mimiciii_descriptives(mimiciii, args.output_dir)
     cohort = [("MIMIC-III transport benchmark", mimiciii.reset_index(drop=True))]

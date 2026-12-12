@@ -12,6 +12,8 @@ import argparse
 import importlib.util
 import json
 from pathlib import Path
+
+from model_identity import STUDY
 from typing import Any
 
 import pandas as pd
@@ -158,11 +160,11 @@ def missingness_from_baseline(baseline: pd.DataFrame) -> pd.DataFrame:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--output-dir", type=Path, default=STUDY / "baseline")
     parser.add_argument(
         "--mimiciii-baseline",
         type=Path,
-        default=ROOT / "outputs" / "mimiciii_transport_20260831" / "mimiciii_baseline_aggregate.csv",
+        default=STUDY / "mimiciii" / "mimiciii_baseline_aggregate.csv",
     )
     args = parser.parse_args()
     args.output_dir.mkdir(parents=True, exist_ok=True)

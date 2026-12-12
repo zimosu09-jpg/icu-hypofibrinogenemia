@@ -2,7 +2,7 @@
 
 Source code for *Multicenter evaluation of a 13-predictor ensemble for in-hospital mortality at the first low fibrinogen measurement in intensive care*.
 
-[Download the reviewed ZIP](https://github.com/zimosu09-jpg/icu-hypofibrinogenemia/releases/download/model-13-24-v1/Analysis_Code_13_24.zip) · [Study release](https://github.com/zimosu09-jpg/icu-hypofibrinogenemia/releases/tag/model-13-24-v1) · [Hospital and calculator instructions](CLINICAL.md)
+[Download the reviewed ZIP](https://github.com/zimosu09-jpg/icu-hypofibrinogenemia/releases/download/model-13-24-v2/Analysis_Code_13_24.zip) · [Study release](https://github.com/zimosu09-jpg/icu-hypofibrinogenemia/releases/tag/model-13-24-v2) · [Hospital and calculator instructions](CLINICAL.md)
 
 ## Which model is used where?
 
@@ -19,9 +19,12 @@ Extract the ZIP, open its root directory and run the following command using Pyt
 
 ```sh
 python -B tests/preflight.py
+python -B tests/test_model_identity.py
 ```
 
-The check verifies file hashes, Python syntax, read-only SQL declarations, candidate grids, selected components, site mappings and calculator inputs. It does not open a database, instantiate an estimator, load a serialized object or score a patient. Source files use LF endings. If working from Git, preserve those endings for checksum verification.
+The first check verifies file hashes, Python syntax, read-only SQL declarations, candidate grids, selected components, site mappings and calculator inputs. It does not open a database, instantiate an estimator, load a serialized object or score a patient. Source files use LF endings. If working from Git, preserve those endings for checksum verification.
+
+The second check uses only synthetic metadata. It tests that the code rejects substitutions of the same predictor count, differences in predictor order, components or thresholds, and inconsistent model labels.
 
 ## Prepare an authorized research environment
 
@@ -45,11 +48,15 @@ The SQL files specify the required source and derived relations, item mappings, 
 
 Run commands from the archive root in a fresh, controlled working directory. Commands below require the indicated approvals and resources. Filenames containing `acidemia` or `f2` retain historical script names. The SQL and fitted models concern hypofibrinogenemia.
 
+### Keep replication outputs separate
+
+All database commands below use the dedicated directory `outputs/study_13_24`. Run them in order from a fresh extraction. The development command stops if completed fitted files are already present. Before evaluating the models, the scripts check ordered inputs, components, thresholds and model labels against `config/reference.json`. A mismatch stops the workflow without replacing the selected model. Preserve the two metadata files and the local `locked_model.sha256` receipt beside each newly fitted model. The receipt detects changes to local files. It does not establish that the fitted parameters match the historical artifact. Use only trusted files. Clinical evaluation and the calculator still require the original, hash-verified compact model, kept separately under `outputs/frozen/compact`.
+
 ### 1. Develop both ensembles and evaluate the MIMIC-IV test and eICU cohorts
 
 ```sh
-python scripts/run_hypofibrinogenemia_acidemia_template.py --output-dir outputs/gate4a_real
-python -B tests/preflight.py --development outputs/gate4a_real
+python scripts/run_hypofibrinogenemia_acidemia_template.py --output-dir outputs/study_13_24/development
+python -B tests/preflight.py --development outputs/study_13_24/development
 ```
 
 The first command requires both databases for a complete run. The script stratifies the MIMIC-IV patient split by outcome with seed 42. The fitting, calibration and internal test proportions are 60%, 15% and 25%. In the fitting sample it screens 26 candidates, then selects the L1 penalty using tenfold cross-validation over 100 values. The absolute standardized coefficient cutoff is 0.0001. The 24 retained variables form the full set. The 13 largest absolute coefficients form the compact set.
@@ -61,8 +68,8 @@ The two output subdirectories are `compact` and `full`. The second command compa
 ### 2. Evaluate the historical MIMIC-III cohort and prepare descriptive summaries
 
 ```sh
-python scripts/evaluate_locked_models_mimiciii.py --output-dir outputs/mimiciii_transport_20260831
-python scripts/export_hypofibrinogenemia_baseline_aggregates.py --output-dir outputs/baseline
+python scripts/evaluate_locked_models_mimiciii.py --output-dir outputs/study_13_24/mimiciii
+python scripts/export_hypofibrinogenemia_baseline_aggregates.py --output-dir outputs/study_13_24/baseline
 python scripts/refresh_locked_subgroup_aggregates.py
 ```
 
@@ -80,7 +87,9 @@ python scripts/aggregate_hypofibrinogenemia_remaining_sensitivities.py
 
 The additional analysis uses queries under `sql/comparators` for the available-at-index SOFA comparison and eICU cohort definitions. The eICU sensitivity query in `sql/sensitivity` supplies additional stratification variables. Leave the primary model queries in their original locations. The optional `run_hypofibrinogenemia_eicu_resume.py` continues an interrupted additional analysis only after a verified MIMIC-IV checkpoint.
 
-Use the `overall` rows of `outputs/gate4a_remaining_20260831/remaining_sensitivity_metrics.csv` for the ensemble results in Tables 2 and 4. Confidence intervals use 1,000 resamples of patients in MIMIC and hospitals in eICU. The preliminary bootstrap output from the development runner does not supply the hospital-clustered intervals. Read the fibrinogen-only point estimates from `compact/locked_validation_metrics.csv` in the development and MIMIC-III output directories.
+The `treatment_mapping_status.csv` file written by the additional analysis or its eICU resume script records an interim restriction on access to MIMIC-IV `d_items`. The subsequent MIMIC-IV sensitivity step uses `sql/mimiciv_hypofibrinogenemia_treatment_metadata.sql` for the completed plasma and cryoprecipitate analysis in Table S10. Both MIMIC-IV and eICU include recorded treatment from ICU admission through the index time.
+
+Use the `overall` rows of `outputs/study_13_24/sensitivities/remaining_sensitivity_metrics.csv` for the ensemble results in Tables 2 and 4. Confidence intervals use 1,000 resamples of patients in MIMIC and hospitals in eICU. The preliminary bootstrap output from the development runner does not supply the hospital-clustered intervals. Read the fibrinogen-only point estimates from `compact/locked_validation_metrics.csv` in the development and MIMIC-III output directories.
 
 ### 4. Prepare supplementary analyses and evaluate the compact model at both hospitals
 
@@ -100,7 +109,7 @@ See [CLINICAL.md](CLINICAL.md) for the two-site complete-case evaluation, unit c
 | Table 3 and Figure 3 | Site-specific aggregate outputs and grouped coordinates described in CLINICAL.md |
 | Figure 4 and Table S12 | Compact calculator, input definitions and public metadata |
 | Tables S1–S3, Figures S1, S2, S9 and S10 | Baseline summaries, missingness, development rankings, fitting-sample coefficient paths, correlations and model curves |
-| Table S4, Figure S8 | `outputs/gate4a_additional_20260831` including the paired comparison files |
+| Table S4, Figure S8 | `outputs/study_13_24/comparisons` including the paired comparison files |
 | Table S5, Figure S12 | Compact permutation SHAP aggregates for the internal test sample |
 | Tables S6–S11 | Sensitivity summaries, paired analysis outputs and entry-rule comparisons |
 | Figures S3–S7 and S11 | Subgroup summaries from the transport and subgroup adapters |

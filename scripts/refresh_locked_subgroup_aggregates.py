@@ -12,16 +12,17 @@ from __future__ import annotations
 import argparse
 import importlib.util
 import json
-import pickle
 from pathlib import Path
+
+from model_identity import DEVELOPMENT, STUDY, load_study_bundle
 
 import pandas as pd
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 MODEL_SCRIPT = PROJECT_ROOT / "scripts" / "run_hypofibrinogenemia_acidemia_template.py"
-DEFAULT_LOCK_ROOT = PROJECT_ROOT / "outputs" / "gate4a_real"
-DEFAULT_OUTPUT = PROJECT_ROOT / "outputs" / "acidemia_exact_subgroups_20260828"
+DEFAULT_LOCK_ROOT = DEVELOPMENT
+DEFAULT_OUTPUT = STUDY / "subgroups"
 
 
 def load_model_module():
@@ -44,6 +45,10 @@ def main() -> int:
         raise RuntimeError("Refusing to overwrite the frozen Gate 4A result directory")
     args.output_dir.mkdir(parents=True, exist_ok=True)
 
+    locks = {
+        size: load_study_bundle(args.lock_root / size / "locked_model.pkl", size)
+        for size in ("full", "compact")
+    }
     module = load_model_module()
     mimiciv = module.run_psql("mimiciv")
     _, _, test_positions = module.split_positions(
@@ -70,9 +75,7 @@ def main() -> int:
     }
 
     for model_size in ("full", "compact"):
-        lock_path = args.lock_root / model_size / "locked_model.pkl"
-        with lock_path.open("rb") as handle:
-            lock = pickle.load(handle)
+        lock = locks[model_size]
         model_output = args.output_dir / model_size
         model_output.mkdir(parents=True, exist_ok=True)
 

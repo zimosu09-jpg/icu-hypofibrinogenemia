@@ -15,10 +15,11 @@ import json
 import math
 import os
 import shutil
-import pickle
 import subprocess
 import time
 from pathlib import Path
+
+from model_identity import DEVELOPMENT, REFERENCE_SHA, STUDY, load_study_bundle
 from typing import Any
 
 import numpy as np
@@ -27,7 +28,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 PSQL = Path(os.environ.get("HYP_PSQL") or shutil.which("psql") or "psql")
-LOCKED = ROOT / "outputs" / "gate4a_real"
+LOCKED = DEVELOPMENT
 SQL = {
     "mimiciv": ROOT / "sql" / "mimiciv_hypofibrinogenemia_sensitivity_model_rows.sql",
     "eicu": ROOT / "sql" / "sensitivity" / "eicu_hypofibrinogenemia_model_rows.sql",
@@ -223,12 +224,11 @@ def stream_sql(database: str) -> pd.DataFrame:
 def load_locks() -> dict[str, dict[str, Any]]:
     locks: dict[str, dict[str, Any]] = {}
     for key, folder in (("full", "full"), ("mini", "compact")):
-        with (LOCKED / folder / "locked_model.pkl").open("rb") as handle:
-            locks[key] = pickle.load(handle)
+        locks[key] = load_study_bundle(LOCKED / folder / "locked_model.pkl", folder)
     if list(locks["full"]["features"]) != list(ADD.FULL_FEATURES):
         raise RuntimeError("full locked feature contract changed")
     if list(locks["mini"]["features"]) != list(ADD.MINI_FEATURES):
-        raise RuntimeError("mini locked feature count changed")
+        raise RuntimeError("compact model predictor names or order changed")
     return locks
 
 
@@ -363,7 +363,7 @@ def evaluate(database: str, frame: pd.DataFrame, locks: dict[str, dict[str, Any]
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--database", choices=sorted(SQL), required=True)
-    parser.add_argument("--output-dir", type=Path, default=ROOT / "outputs" / "gate4a_remaining_20260831")
+    parser.add_argument("--output-dir", type=Path, default=STUDY / "sensitivities")
     args = parser.parse_args()
     started = time.time()
     args.output_dir.mkdir(parents=True, exist_ok=True)
@@ -403,6 +403,7 @@ def main() -> int:
             "full": sha256(LOCKED / "full" / "locked_model.pkl"),
             "mini": sha256(LOCKED / "compact" / "locked_model.pkl"),
         },
+        "model_reference_sha256": REFERENCE_SHA,
         "metrics_sha256": sha256(metrics_path),
     }
     manifest_path = args.output_dir / f"sensitivity_manifest_{args.database}.json"

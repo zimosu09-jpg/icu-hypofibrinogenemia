@@ -14,12 +14,13 @@ import json
 import math
 import os
 import shutil
-import pickle
 import platform
 import subprocess
 import sys
 import time
 from pathlib import Path
+
+from model_identity import DEVELOPMENT, STUDY, load_study_bundle
 from typing import Any
 
 import numpy as np
@@ -46,19 +47,19 @@ ROOT = Path(__file__).resolve().parents[1]
 WORKSPACE = ROOT
 PSQL = Path(os.environ.get("HYP_PSQL") or shutil.which("psql") or "psql")
 PYTHON_ENV = Path(sys.prefix)
-OUTPUT = ROOT / "outputs" / "gate4a_additional_20260831"
+OUTPUT = STUDY / "comparisons"
 SQL = {
     "mimiciv_model": ROOT / "sql" / "comparators" / "mimiciv_hypofibrinogenemia_model_rows.sql",
     "eicu_model": ROOT / "sql" / "comparators" / "eicu_hypofibrinogenemia_model_rows.sql",
     "eicu_treatment": ROOT / "sql" / "eicu_hypofibrinogenemia_treatment_rows.sql",
 }
 LOCK = {
-    "full_ensemble": ROOT / "outputs" / "gate4a_real" / "full" / "locked_model.pkl",
-    "mini_model": ROOT / "outputs" / "gate4a_real" / "compact" / "locked_model.pkl",
+    "full_ensemble": DEVELOPMENT / "full" / "locked_model.pkl",
+    "mini_model": DEVELOPMENT / "compact" / "locked_model.pkl",
 }
 LOCK_METADATA = {
-    "full_ensemble": ROOT / "outputs" / "gate4a_real" / "full" / "locked_model_metadata.json",
-    "mini_model": ROOT / "outputs" / "gate4a_real" / "compact" / "locked_model_metadata.json",
+    "full_ensemble": DEVELOPMENT / "full" / "locked_model_metadata.json",
+    "mini_model": DEVELOPMENT / "compact" / "locked_model_metadata.json",
 }
 
 FULL_FEATURES = [
@@ -445,10 +446,8 @@ def evaluate_eicu(
 def main() -> int:
     started = time.time()
     OUTPUT.mkdir(parents=True, exist_ok=True)
-    with LOCK["full_ensemble"].open("rb") as handle:
-        full_lock = pickle.load(handle)
-    with LOCK["mini_model"].open("rb") as handle:
-        mini_lock = pickle.load(handle)
+    full_lock = load_study_bundle(LOCK["full_ensemble"], "full")
+    mini_lock = load_study_bundle(LOCK["mini_model"], "compact")
     locks = {"full_ensemble": full_lock, "mini_model": mini_lock}
     if list(full_lock["features"]) != FULL_FEATURES:
         raise RuntimeError("Full-model feature contract changed")

@@ -12,8 +12,9 @@ import argparse
 import importlib.util
 import json
 import importlib.metadata
-import pickle
 from pathlib import Path
+
+from model_identity import DEVELOPMENT, load_study_bundle, validate_features, validate_metadata
 
 import numpy as np
 import pandas as pd
@@ -24,7 +25,7 @@ from sklearn.preprocessing import StandardScaler
 
 ROOT = Path(__file__).resolve().parents[1]
 MODEL_SCRIPT = ROOT / "scripts" / "run_hypofibrinogenemia_acidemia_template.py"
-DEFAULT_RESULTS = ROOT / "outputs" / "gate4a_real"
+DEFAULT_RESULTS = DEVELOPMENT
 MIN_AGGREGATE_CELL_N = 10
 UNITS = {
     "age": "years",
@@ -72,10 +73,7 @@ def save_matrix(matrix: pd.DataFrame, path: Path) -> None:
     matrix.rename_axis("feature").reset_index().to_csv(path, index=False)
 
 
-def lasso_paths(module, frame: pd.DataFrame, fit_positions: np.ndarray, output: Path) -> None:
-    selection = json.loads(
-        (output.parent / "selected_features_fit_only.json").read_text(encoding="utf-8")
-    )
+def lasso_paths(module, frame: pd.DataFrame, fit_positions: np.ndarray, output: Path, selection: dict) -> None:
     screened = selection["screened_features"]
     x = frame.iloc[fit_positions][screened].astype(float)
     y = frame.iloc[fit_positions]["outcome"].astype(int).to_numpy()
@@ -150,8 +148,7 @@ def shap_aggregates(
         np.int = int  # type: ignore[attr-defined]
     import shap
 
-    with open(results / model_size / "locked_model.pkl", "rb") as handle:
-        lock = pickle.load(handle)
+    lock = load_study_bundle(results / model_size / "locked_model.pkl", model_size)
     features = list(lock["features"])
     fit = frame.iloc[fit_positions][features].astype(float)
     test = frame.iloc[test_positions][features].astype(float)
@@ -372,8 +369,7 @@ def shap_aggregates(
 
 
 def input_ranges(module, frame: pd.DataFrame, fit_positions: np.ndarray, results: Path, output: Path) -> None:
-    with open(results / "compact" / "locked_model.pkl", "rb") as handle:
-        lock = pickle.load(handle)
+    lock = load_study_bundle(results / "compact" / "locked_model.pkl", "compact")
     rows = []
     fit = frame.iloc[fit_positions]
     for order, feature in enumerate(lock["features"], start=1):
@@ -396,17 +392,22 @@ def input_ranges(module, frame: pd.DataFrame, fit_positions: np.ndarray, results
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--results", type=Path, default=DEFAULT_RESULTS)
-    parser.add_argument("--output", type=Path, default=DEFAULT_RESULTS / "figure_source_aggregates")
+    parser.add_argument("--output", type=Path)
     args = parser.parse_args()
+    selection = json.loads(
+        (args.results / "selected_features_fit_only.json").read_text(encoding="utf-8")
+    )
+    for size in ("full", "compact"):
+        validate_features(size, selection[size + "_features"])
+        validate_metadata(args.results / size, size)
+    if args.output is None:
+        args.output = args.results / "figure_source_aggregates"
     args.output.mkdir(parents=True, exist_ok=True)
 
     module = load_model_module()
     mimiciv = module.run_psql("mimiciv")
     fit_positions, calibration_positions, test_positions = module.split_positions(
         mimiciv["outcome"].astype(int).to_numpy()
-    )
-    selection = json.loads(
-        (args.results / "selected_features_fit_only.json").read_text(encoding="utf-8")
     )
     candidate = selection["screened_features"]
     selected = selection["full_features"]
@@ -419,7 +420,7 @@ def main() -> int:
         fit_frame[selected].astype(float).corr(method="pearson", min_periods=30).abs(),
         args.output / "selected_absolute_correlation.csv",
     )
-    lasso_paths(module, mimiciv, fit_positions, args.output)
+    lasso_paths(module, mimiciv, fit_positions, args.output, selection)
     shap_aggregates(module, mimiciv, fit_positions, test_positions, "full", args.results, args.output)
     shap_aggregates(module, mimiciv, fit_positions, test_positions, "compact", args.results, args.output)
     input_ranges(module, mimiciv, fit_positions, args.results, args.output)

@@ -17,6 +17,8 @@ import platform
 import subprocess
 import warnings
 from pathlib import Path
+
+from model_identity import STUDY
 from typing import Any
 
 import numpy as np
@@ -541,7 +543,7 @@ def main() -> int:
     parser.add_argument(
         "--output-dir",
         type=Path,
-        default=ROOT / "outputs" / "gate4a_real" / "f2_acidemia_exact",
+        default=STUDY / "landmark",
     )
     parser.add_argument(
         "--reference-manifest",
