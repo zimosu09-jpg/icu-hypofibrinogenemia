@@ -1,0 +1,158 @@
+{
+  "scripts/run_hypofibrinogenemia_acidemia_template.py": {
+    "source_sha256": "33e8def1a9540f52dff50e1baf0d9345dd77ee3663d21035a92434114c37a338",
+    "release_sha256": "07954989c39dae6a4ade7c12bb2caa6599b20fdf07782ae0c85e950157b19613",
+    "matched_to_run_manifest": true,
+    "notes": "Portable input paths, libpq settings, corrected comments and descriptive comparator metadata. Selection, fitting, calibration, thresholds and scoring unchanged."
+  },
+  "scripts/transport_extension.py": {
+    "source_sha256": "b1601178cb6f86370b76b345478b172119634f0b1e49832ef13357b59cc1306f",
+    "release_sha256": "bc418af88cc212f8fc805305cc217133f7b3c30b8bf08fad0e3c341d582d6471",
+    "matched_to_run_manifest": true,
+    "notes": "Extracted subgroup_rows unchanged. Adds MIMIC-III binding to the shared runner for evaluation only."
+  },
+  "pipeline/modeling.py": {
+    "source_sha256": "dbd9fce1b08aa467124d7355b70600f80a568eef8041183bbc09196672e39910",
+    "release_sha256": "c50bb0fc703d1777a93872764b698573e3d415dd6e122b726322da7b0b5ca40a",
+    "matched_to_run_manifest": true,
+    "notes": "Extracted the two imported functions and their dependencies. Both function bodies are unchanged."
+  },
+  "sql/mimiciv_hypofibrinogenemia_model_rows.sql": {
+    "source_sha256": "1b44d14753fbd170ea17c5ef2a57f60a3917a7f6224fb547406c3625a7f4c5de",
+    "release_sha256": "1b44d14753fbd170ea17c5ef2a57f60a3917a7f6224fb547406c3625a7f4c5de",
+    "matched_to_run_manifest": true,
+    "notes": "exact source"
+  },
+  "sql/eicu_hypofibrinogenemia_model_rows.sql": {
+    "source_sha256": "2015cd94b2109f588d4b38964ab7cc8b1f5a1e22b7bb2d0cc307746dfcfa3a6b",
+    "release_sha256": "2015cd94b2109f588d4b38964ab7cc8b1f5a1e22b7bb2d0cc307746dfcfa3a6b",
+    "matched_to_run_manifest": true,
+    "notes": "exact source"
+  },
+  "sql/comparators/mimiciv_hypofibrinogenemia_model_rows.sql": {
+    "source_sha256": "7c1722f499d2360f3fa9225321d8d5373d00a6878dc181a0d4c449ddbb508cec",
+    "release_sha256": "7c1722f499d2360f3fa9225321d8d5373d00a6878dc181a0d4c449ddbb508cec",
+    "matched_to_run_manifest": true,
+    "notes": "exact source"
+  },
+  "sql/comparators/eicu_hypofibrinogenemia_model_rows.sql": {
+    "source_sha256": "63c63dea4dd64eb1a7220db629ec5ab4ded877f77dbc5e7d2717c4c7d0fffb46",
+    "release_sha256": "63c63dea4dd64eb1a7220db629ec5ab4ded877f77dbc5e7d2717c4c7d0fffb46",
+    "matched_to_run_manifest": true,
+    "notes": "exact source"
+  },
+  "sql/sensitivity/eicu_hypofibrinogenemia_model_rows.sql": {
+    "source_sha256": "4b19991e7010765b291deb0af1c711439f6b7942936662dbafdd98baea7314ff",
+    "release_sha256": "4b19991e7010765b291deb0af1c711439f6b7942936662dbafdd98baea7314ff",
+    "matched_to_run_manifest": true,
+    "notes": "exact source"
+  },
+  "sql/mimiciii_hypofibrinogenemia_model_rows.sql": {
+    "source_sha256": "53bce0b27d551bbefc41e2de5f8be46821c2f5830ce5c1c59e699aca9dd7ab59",
+    "release_sha256": "53bce0b27d551bbefc41e2de5f8be46821c2f5830ce5c1c59e699aca9dd7ab59",
+    "matched_to_run_manifest": true,
+    "notes": "exact source"
+  },
+  "sql/mimiciv_hypofibrinogenemia_sensitivity_model_rows.sql": {
+    "source_sha256": "ccd388bd733ee2beb11b099dfad6c2e14b6d927fb125125c1cd4fac3b8930e0f",
+    "release_sha256": "ccd388bd733ee2beb11b099dfad6c2e14b6d927fb125125c1cd4fac3b8930e0f",
+    "matched_to_run_manifest": true,
+    "notes": "exact source"
+  },
+  "sql/mimiciv_hypofibrinogenemia_sensitivity_metadata.sql": {
+    "source_sha256": "15650f9d97aec883b062d1de2073a40d70caed2edff7864bdbc533d94acf4705",
+    "release_sha256": "15650f9d97aec883b062d1de2073a40d70caed2edff7864bdbc533d94acf4705",
+    "matched_to_run_manifest": true,
+    "notes": "exact source"
+  },
+  "sql/mimiciv_hypofibrinogenemia_treatment_metadata.sql": {
+    "source_sha256": "cd1fb6d6edae22fa00821ffb8ba2b761df5536ee9a4871897513c098b0a7e147",
+    "release_sha256": "cd1fb6d6edae22fa00821ffb8ba2b761df5536ee9a4871897513c098b0a7e147",
+    "matched_to_run_manifest": true,
+    "notes": "exact source"
+  },
+  "sql/mimiciv_hypofibrinogenemia_diagnosis_metadata.sql": {
+    "source_sha256": "5113aa8b74a6f6f4079a4d4873f852ef6b56b1b37cfabc0b409bb174315c97f9",
+    "release_sha256": "5113aa8b74a6f6f4079a4d4873f852ef6b56b1b37cfabc0b409bb174315c97f9",
+    "matched_to_run_manifest": true,
+    "notes": "exact source"
+  },
+  "sql/eicu_hypofibrinogenemia_treatment_rows.sql": {
+    "source_sha256": "67720cd8b24683fed885c3bb612434477d227bffc3b30301179048fbfc9deeac",
+    "release_sha256": "67720cd8b24683fed885c3bb612434477d227bffc3b30301179048fbfc9deeac",
+    "matched_to_run_manifest": true,
+    "notes": "exact source"
+  },
+  "sql/mimiciv_f2_landmark_rows.sql": {
+    "source_sha256": "8c7f8c8b004a40f85ab1e8356efdbbec24d4a0e473a465cfa3119b1d52d64bee",
+    "release_sha256": "8c7f8c8b004a40f85ab1e8356efdbbec24d4a0e473a465cfa3119b1d52d64bee",
+    "matched_to_run_manifest": true,
+    "notes": "exact source"
+  },
+  "sql/mimiciii_f2_landmark_rows.sql": {
+    "source_sha256": "870f4fe4b6f2948a96d58b0812acb161f48754b881e24858de6110a744792b53",
+    "release_sha256": "870f4fe4b6f2948a96d58b0812acb161f48754b881e24858de6110a744792b53",
+    "matched_to_run_manifest": true,
+    "notes": "exact source"
+  },
+  "sql/eicu_f2_landmark_rows.sql": {
+    "source_sha256": "713e180bee3138bb4adc4d317a15d95cf23c1a1ff3b848361210d7f08f06b657",
+    "release_sha256": "713e180bee3138bb4adc4d317a15d95cf23c1a1ff3b848361210d7f08f06b657",
+    "matched_to_run_manifest": true,
+    "notes": "exact source"
+  },
+  "scripts/evaluate_locked_models_mimiciii.py": {
+    "source_sha256": "3ff655bcc3bab2bf3cfe4399b6a0c298b0ff2a1b3a5915debcaecca638a78fd4",
+    "release_sha256": "6d259b245ebada6d7fc3240f1552aa10bcb99dd49ec3d750d4452c58846da758",
+    "matched_to_run_manifest": false,
+    "notes": "Portable paths, database settings, query routing or labels. No changes to estimators or calculations."
+  },
+  "scripts/refresh_locked_subgroup_aggregates.py": {
+    "source_sha256": "3925d839bc487d9b62b7e0593f2734d8b1749ce6d3e184c37116827d546afa4c",
+    "release_sha256": "d6e225a57b3c6547b3a484748c690c13f1316d71260c12855c240b65d27a1d89",
+    "matched_to_run_manifest": false,
+    "notes": "Portable paths, database settings, query routing or labels. No changes to estimators or calculations."
+  },
+  "scripts/export_hypofibrinogenemia_baseline_aggregates.py": {
+    "source_sha256": "e9cfe0122488bcf57033518d439e9531df3bdba6b29820e047992e21d57dd8e7",
+    "release_sha256": "9e0277147c66977b5ec36cef33178c50288399d4b5815038d773ffc49aa2d2f7",
+    "matched_to_run_manifest": false,
+    "notes": "Portable paths, database settings, query routing or labels. No changes to estimators or calculations."
+  },
+  "scripts/prepare_hypofibrinogenemia_figure_aggregates.py": {
+    "source_sha256": "b18c61cf89dd7a49069a3b437114c5e0439a019e4daee37ef4b0b28bd4b89c7f",
+    "release_sha256": "760fedae04e026a51fdee6e93770d55f6afba017dfb36d20bb9b28605a94f4aa",
+    "matched_to_run_manifest": false,
+    "notes": "Portable paths, database settings, query routing or labels. No changes to estimators or calculations."
+  },
+  "scripts/run_hypofibrinogenemia_additional_analyses.py": {
+    "source_sha256": "f506a76411724e2ebca0e26943866e3f28c2a7bfba237ba5ed3bd6c073a1aa80",
+    "release_sha256": "125e96dfa951fa05153374169a16f430494b8e1b20feb8983f06f3e3665cc4b4",
+    "matched_to_run_manifest": true,
+    "notes": "Portable paths, database settings, query routing or labels. No changes to estimators or calculations."
+  },
+  "scripts/run_hypofibrinogenemia_eicu_resume.py": {
+    "source_sha256": "cd7085a6aeb5efe45c93dd3d27b144d395b56fa82927c5f5702caa1c63c02a72",
+    "release_sha256": "afe49b3e6394d490aef25a972791e4164ae5eec705fd9c30303529c91a71a5c0",
+    "matched_to_run_manifest": true,
+    "notes": "Portable paths, database settings, query routing or labels. No changes to estimators or calculations."
+  },
+  "scripts/run_hypofibrinogenemia_remaining_sensitivities.py": {
+    "source_sha256": "4208614165fa3525790ac4cad0b3de713d5ea62d856cf52936c08cb18783e55f",
+    "release_sha256": "1adc378b42a848c248dbc15aea9ce1504025136e5d04636109e27b9cc659870e",
+    "matched_to_run_manifest": false,
+    "notes": "Portable paths, database settings, query routing or labels. No changes to estimators or calculations."
+  },
+  "scripts/aggregate_hypofibrinogenemia_remaining_sensitivities.py": {
+    "source_sha256": "833512827e028d824029761daeded886b606fe2003d5104f4c86351c4acd2e64",
+    "release_sha256": "833512827e028d824029761daeded886b606fe2003d5104f4c86351c4acd2e64",
+    "matched_to_run_manifest": false,
+    "notes": "exact source"
+  },
+  "scripts/run_f2_acidemia_exact_analysis.py": {
+    "source_sha256": "31637b61a9a2eb10c4b0eab4cea5907140478e0ed4a6ac6c5f3fe1f48f12c904",
+    "release_sha256": "388b2ba023c4aa24ef1aed263c068c778496bc5df280e63a685a867ec2b1113a",
+    "matched_to_run_manifest": false,
+    "notes": "Portable paths, database settings, query routing or labels. No changes to estimators or calculations."
+  }
+}

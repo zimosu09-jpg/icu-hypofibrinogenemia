@@ -1,0 +1,69 @@
+{
+  "compact": {
+    "features": [
+      "bicarbonate",
+      "index_fibrinogen",
+      "invasive_ventilation",
+      "chloride",
+      "albumin",
+      "sodium",
+      "ptt",
+      "spo2",
+      "bilirubin",
+      "bun",
+      "lactate",
+      "creatinine",
+      "heart_rate"
+    ],
+    "locked_components": [
+      "GBM(learning_rate=0.03,max_depth=3,n_estimators=200,subsample=0.8)",
+      "Random Forest(max_depth=10,max_features=log2,min_samples_leaf=10,n_estimators=300)",
+      "Ridge(C=10.0)"
+    ],
+    "locked_threshold": 0.2846990685560657,
+    "candidate_configuration_count": 211,
+    "algorithm_family_count": 14,
+    "ensemble_count": 469,
+    "seed": 42,
+    "reference_sha256": "37cc11d6f73422853fa796b77da7318a22b4e4e77874427c661a5381bc723b73"
+  },
+  "full": {
+    "features": [
+      "age",
+      "female",
+      "hours_to_hypofibrinogenemia",
+      "index_fibrinogen",
+      "hemoglobin",
+      "platelet",
+      "wbc",
+      "albumin",
+      "bicarbonate",
+      "bun",
+      "calcium",
+      "chloride",
+      "creatinine",
+      "sodium",
+      "potassium",
+      "bilirubin",
+      "lactate",
+      "pt",
+      "ptt",
+      "heart_rate",
+      "mean_bp",
+      "resp_rate",
+      "spo2",
+      "invasive_ventilation"
+    ],
+    "locked_components": [
+      "GBM(learning_rate=0.03,max_depth=3,n_estimators=200,subsample=0.8)",
+      "LDA",
+      "SVM(C=0.1,gamma=auto)"
+    ],
+    "locked_threshold": 0.33131768930658356,
+    "candidate_configuration_count": 211,
+    "algorithm_family_count": 14,
+    "ensemble_count": 469,
+    "seed": 42,
+    "reference_sha256": "de76cd06b3a6f4013ed3897ed43082792851e504a41ff752ef9f07f45d9a96d4"
+  }
+}

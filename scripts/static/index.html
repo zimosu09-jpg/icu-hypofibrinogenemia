@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="A 13-variable research calculator for in-hospital mortality in critically ill adults with early hypofibrinogenemia.">
+  <title>Early Hypofibrinogenemia | ICU Risk Calculator</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main class="wrap">
+    <header class="topbar">
+      <div><p class="eyebrow">ICU RESEARCH CALCULATOR · COMPACT MODEL</p><h1>Early hypofibrinogenemia</h1><p class="subtitle" id="population">Estimate in-hospital mortality using 13 index-time predictors.</p></div>
+      <span class="badge">13 predictors <span aria-hidden="true">·</span> Frozen compact model</span>
+    </header>
+    <section class="intro" aria-labelledby="introTitle">
+      <div class="introMark" aria-hidden="true">01</div><div><h2 id="introTitle">Use the first qualifying measurement</h2><p>Adults with a first fibrinogen value strictly above 20 and below 200 mg/dL during the first 24 ICU hours. Enter predictors recorded at or before that measurement.</p></div>
+    </section>
+    <section id="demoBanner" class="demoBanner" role="note" hidden><strong>Synthetic example</strong><span>These values are fabricated, not a patient record. The eligibility confirmation is selected for this example only.</span></section>
+    <div class="calculatorLayout">
+      <section class="card inputCard" aria-labelledby="inputTitle">
+        <div class="cardHead"><div><p class="eyebrow">INPUTS</p><h2 id="inputTitle">Enter the index-time values</h2></div><p>Enter all 13 measurements in the stated units.</p></div>
+        <form id="predictForm">
+          <div id="featureGrid"></div>
+          <label class="eligibilityCheck"><input id="eligibilityConfirm" type="checkbox" required><span>I confirm the adult ICU population, the first qualifying fibrinogen <strong>above 20 and below 200 mg/dL</strong> within ICU hours 0–24, and the displayed predictor windows. I have entered only information available at that time.</span></label>
+          <div class="actions"><button class="primary" id="predictBtn" type="submit" disabled>Estimate mortality risk <span aria-hidden="true">→</span></button><button class="secondary" id="demoBtn" type="button" disabled>Load synthetic example</button><button class="textButton" id="resetBtn" type="button">Clear</button></div>
+          <p id="status" class="status" role="status" aria-live="polite">Loading model definitions…</p>
+          <button class="secondary" id="retryBtn" type="button" hidden>Retry model loading</button>
+        </form>
+      </section>
+      <aside class="resultColumn" aria-label="Prediction result">
+        <section id="resultPlaceholder" class="card placeholderCard"><p class="eyebrow">ESTIMATED RISK</p><p class="placeholderValue">—</p><h2>Your estimate will appear here</h2><p>Complete all 13 inputs and select “Estimate mortality risk”.</p><div class="progressTrack" aria-hidden="true"><span id="inputProgress"></span></div><p id="inputSummary" class="small">Waiting for model definitions.</p></section>
+        <section id="resultCard" class="card riskCard" aria-live="polite" hidden><p class="eyebrow">ESTIMATED RISK</p><h2>Predicted in-hospital mortality</h2><div id="riskValue" class="riskValue">—</div><div class="meter"><span id="riskMeter"></span></div><p id="riskClass" class="riskClass"></p><p class="small">The locked research threshold is not a treatment cut-off.</p><p id="resultInputSummary" class="resultInputSummary"></p><p id="warningBox" class="warning"></p></section>
+        <section class="card quickGuide"><h2>Before you calculate</h2><p><strong>Timing matters.</strong> Laboratory measurements use the latest valid value in the preceding 24 hours, within the hospital stay. SpO₂ and heart rate use the preceding 6-hour ICU median.</p><p><strong>Complete measurements.</strong> This research form requires a documented value for every input.</p><p class="small">Ventilation must be explicitly coded from qualifying support active at the index time.</p></section>
+      </aside>
+    </div>
+    <section id="explanationCard" class="card" hidden><div class="cardHead"><div><p class="eyebrow">INDIVIDUAL EXPLANATION</p><h2>How the inputs contribute</h2></div><p id="explainNote"></p></div><div class="plotScroll"><div class="axisNote"><span>← lowers predicted risk</span><span>raises predicted risk →</span></div><div id="waterfallMeta" class="waterfallMeta"></div><div id="shapPlot"></div></div><p class="small">Contributions describe this model’s prediction relative to its median reference; they do not estimate treatment effects.</p></section>
+    <details class="card studyDetails"><summary>Study population, timing and model details</summary><div class="detailsBody"><h2>Prediction time</h2><p id="timeZero"></p><p id="featurePolicy"></p><p>Recorded measurement times do not establish laboratory result-release time.</p><h2>Model identity</h2><p id="modelBadge" class="identity">Loading…</p><p id="identityNote" class="identity"></p><p id="privacyNote">Inputs are processed on this computer.</p></div></details>
+    <footer><span>Early hypofibrinogenemia <span aria-hidden="true">·</span> 13-variable research calculator</span><span>Research use only. Not a diagnostic device or clinical directive.</span></footer>
+  </main>
+</body>
+</html>
